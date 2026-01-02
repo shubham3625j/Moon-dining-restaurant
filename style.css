@@ -1,0 +1,226 @@
+    :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+                /* --- 3D Plate Animation --- */
+        .plate-stage {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            /* transform: rotateX(45deg); Tilts the plate toward the viewer */
+        }
+
+        .plate {
+            width: 100%;
+            height: 100%;
+            background: url(assets/biryani1.png); 
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.8),
+                inset 0 0 15px rgba(0,0,0,0.5);
+            border: 8px solid #eee; /* The ceramic edge of the plate */
+            
+            /* Perpendicular Spin Animation */
+            animation: spinPerpendicular 15s linear infinite;
+        }
+
+        /* The Shadow underneath the plate */
+        .plate-shadow {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            filter: blur(20px);
+            transform: translateZ(-50px);
+        }
+
+         @keyframes spinPerpendicular {
+            from { transform: rotateZ(0deg); }
+            to { transform: rotateZ(360deg); }
+        }
+
+        /* --- Header & Nav --- */
+        nav {
+            position: fixed;
+            width: 100%;
+           
+            /* gap: 2px; */
+            padding: 20px;
+            display: flex;
+            justify-content:space-evenly;
+            align-items: center;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .hero_logo > img{
+            height: 50px;
+            width: 50px;
+        }
+
+        .hero{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emptyspace{
+            width: 20px;
+        }
+
+       
+        nav a { color: white; text-decoration: none;  
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--gold);
+        height: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        }
+
+        /* --- Hero Section with 3D Animation --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+            gap: 10px;
+        }
+
+       
+
+        .hero h1 { font-size: 4rem; margin: 0; color: var(--gold); letter-spacing: 5px; }
+        .hero p { font-size: 1.2rem; opacity: 0.8; }
+
+        /* --- Menu Section --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: #111; padding: 20px; border-left: 4px solid var(--gold); }
+        .card h3 { color: var(--gold); margin-top: 0; }
+
+        /* --- Reservation Form --- */
+        form { background: #111; padding: 40px; border-radius: 10px; }
+        input, select, button { width: 100%; padding: 15px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; }
+        button { background: var(--gold); color: black; font-weight: bold; cursor: pointer; border: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .plate-container { width: 200px; height: 200px; }
+        }
+        @media (max-width: 471px){
+            .plate-stage{ 
+                height: 250px;
+                width: 250px;
+            }
+            nav a{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 7px;
+                padding: 10px;
+            }
+            nav {
+                gap: 5px;
+            }
+            .emptyspace{
+                width: 1px;
+            }
+            .hero_logo img{
+                height: 35px;
+                width: 35px;
+            }
+        }
+
+.food-gallery {
+  padding: 60px 0;
+  background: transparent;
+  color: #f5d76e; /* golden text */
+  
+  text-align: center;
+}
+
+
+.food-gallery h2 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.gallery-track {
+  transform: scale(1) !important;
+  display: flex;
+  gap: 20px;
+  padding: 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track img {
+  flex: 0 0 260px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  scroll-snap-align: center;
+  transition: transform 0.4s ease;
+  pointer-events: auto;
+}
+
+/* Center-focused scaling */
+.gallery-track img.active {
+  transform: scale(1.3);
+  z-index: 2;
+}
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.image-modal.show {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 16px;
+}
+
+.image-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
